@@ -1,0 +1,93 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  // output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  firstName    String
+  lastName     String
+  email        String        @unique
+  password     String
+  mobile       String
+  role         Role
+  profileImage String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt @db.Timestamp(0)
+  projectId    Int
+  projects     ProjectUser[]
+  tasks        Task[]
+  Project      Project       @relation(fields: [projectId], references: [id])
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model Project {
+  id        Int           @id @default(autoincrement())
+  name      String
+  status    Status
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt @db.Timestamp(0)
+  // user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int
+  tasks     Task[]
+  user      ProjectUser[]
+  User      User[]
+}
+
+model ProjectUser {
+  id        Int     @id @default(autoincrement())
+  User      User?   @relation(fields: [userId], references: [id])
+  userId    Int?
+  Project   Project @relation(fields: [projectId], references: [id])
+  projectId Int
+}
+
+enum Status {
+  PENDING
+  INPROGRESS
+  COMPLETE
+}
+
+model Task {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  status      Status
+  priority    Priority
+  file        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt @db.Timestamp(0)
+  dueDate     DateTime @db.DateTime()
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      Int
+  images      Image[]
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId   Int
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model Image {
+  id     Int  @id @default(autoincrement())
+  task   Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  taskId Int
+}
