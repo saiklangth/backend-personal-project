@@ -1,6 +1,7 @@
 import prisma from "../config/prisma.config.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import createError from "../utils/create-error.js";
 
 export const register = async (req, res, next) => {
   try {
@@ -12,7 +13,7 @@ export const register = async (req, res, next) => {
       }
     })
     if (user) {
-      res.json({ message: 'Email already exists' })
+      createError(400, 'Email already exists !')
     }
     const hashPassword = bcrypt.hashSync(password, 10)
     const result = await prisma.user.create({
@@ -28,7 +29,7 @@ export const register = async (req, res, next) => {
 
     res.json({ message: `Register ${result.firstName} success!` })
   } catch (error) {
-    console.log(error)
+    next(error)
   }
 }
 
@@ -42,11 +43,11 @@ export const login = async (req, res, next) => {
       }
     })
     if (!user) {
-      res.send("user not found")
+      createError(400, 'Email or Password is invalid !')
     }
     const checkPassword = bcrypt.compareSync(password, user.password)
     if (!checkPassword) {
-      res.send("Email or Password is invalid")
+      createError(400, 'Email or Password is invalid !')
     }
     const payload = {
       id: user.id,
@@ -56,6 +57,6 @@ export const login = async (req, res, next) => {
 
     res.json({ message: `Welcome ${user.firstName}`, payload: payload, token: token })
   } catch (error) {
-    console.log(error)
+    next(error)
   }
 }
