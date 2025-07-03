@@ -18,17 +18,18 @@ model User {
   id           Int           @id @default(autoincrement())
   firstName    String
   lastName     String
+  userName     String
   email        String        @unique
   password     String
   mobile       String
-  role         Role
-  profileImage String
+  role         Role          @default(USER)
+  profileImage String?
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt @db.Timestamp(0)
-  projectId    Int
+  projectId    Int?
   projects     ProjectUser[]
   tasks        Task[]
-  Project      Project       @relation(fields: [projectId], references: [id])
+  Project      Project?      @relation(fields: [projectId], references: [id])
 }
 
 enum Role {
