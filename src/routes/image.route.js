@@ -1,9 +1,8 @@
 import express from "express";
+import { addImageTask } from "../controllers/image.controller.js";
 const imageRouter = express.Router();
 
-imageRouter.post('/task/:id/images', (req, res) => {
-  res.send("create pic to task")
-})
+imageRouter.post('/task/:id/images', addImageTask)
 imageRouter.get('/images', (req, res) => {
   res.send("get all pic")
 })
