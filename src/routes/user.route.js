@@ -1,21 +1,12 @@
 import express from "express";
+import { getUserId, listUser, removeUser, updateProfileImage, updateUser } from "../controllers/user.controller.js";
 const userRouter = express.Router();
 
-userRouter.get('/users', (req, res) => {
-  res.send("Test get all user")
-})
-userRouter.get('/user/:id', (req, res) => {
-  res.send("Test get user from id")
-})
-userRouter.patch('/user/:id', (req, res) => {
-  res.send("Test patch user from id")
-})
-userRouter.delete('/user/:id', (req, res) => {
-  res.send("Test delete user from id")
-})
-userRouter.patch('/users/:id/profile-image', (req, res) => {
-  res.send("Test update profile")
-})
+userRouter.get('/users', listUser)
+userRouter.get('/user/:id', getUserId)
+userRouter.patch('/user/:id', updateUser)
+userRouter.delete('/user/:id', removeUser)
+userRouter.patch('/users/:id/profile-image', updateProfileImage)
 userRouter.patch('/user/:id/task', (req, res) => {
   res.send("Test submit task")
 })
