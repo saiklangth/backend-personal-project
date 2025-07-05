@@ -26,10 +26,10 @@ model User {
   profileImage String?
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt @db.Timestamp(0)
-  projectId    Int?
+  // projectId    Int?
   project      ProjectUser[]
   tasks        Task[]
-  projects     Project[]
+  // projects     Project[]
   // projects     Project?      @relation(fields: [projectId], references: [id])
 }
 
@@ -45,16 +45,16 @@ model Project {
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt @db.Timestamp(0)
   // user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId    Int?
+  // userId    Int?
   tasks     Task[]
   user      ProjectUser[]
-  users     User[]
+  // users     User[]
 }
 
 model ProjectUser {
   id        Int     @id @default(autoincrement())
-  user      User?   @relation(fields: [userId], references: [id])
-  userId    Int?
+  user      User    @relation(fields: [userId], references: [id])
+  userId    Int
   project   Project @relation(fields: [projectId], references: [id])
   projectId Int
 }
