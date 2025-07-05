@@ -20,11 +20,11 @@ export const validate = (schema) => async (req, res, next) => {
     await schema.validate(req.body, { abortEarly: false })
     next()
   } catch (error) {
-    console.log(error)
+    // console.log(error)
     const errMsg = error.errors.map((el) => el)
-    console.log(errMsg)
+    // console.log(errMsg)
     const errTxt = errMsg.join(",")
-    console.log(errTxt)
+    // console.log(errTxt)
     const mergeErr = new Error(errTxt)
     next(mergeErr)
   }
