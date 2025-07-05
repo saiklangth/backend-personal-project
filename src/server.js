@@ -7,6 +7,7 @@ import userRouter from "./routes/user.route.js";
 import projectRouter from "./routes/project.route.js";
 import taskRouter from "./routes/task.route.js";
 import imageRouter from "./routes/image.route.js";
+import notFound from "./utils/not-found.js";
 
 const app = express();
 const PORT = 5000
@@ -20,6 +21,7 @@ app.use('/api', projectRouter)
 app.use('/api', taskRouter)
 app.use('/api', imageRouter)
 
+app.use(notFound)
 app.use(error)
 
 app.listen(PORT, () => {
