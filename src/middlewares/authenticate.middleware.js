@@ -28,13 +28,48 @@ export const adminCheck = async (req, res, next) => {
   try {
     const { email } = req.user
     const adminUser = await prisma.user.findFirst({
-      where: {
-        email: email
-      }
+      where: { email: email }
     })
-    if(!adminUser || adminUser.role !== 'ADMIN') {
+    if (!adminUser || adminUser.role !== 'ADMIN') {
       createError(403, 'Access denied: Admin Only !')
     }
+    next()
+  } catch (error) {
+    next(error)
+  }
+}
+
+export const isTaskOwner = async (req, res, next) => {
+  try {
+    const { id } = req.params
+    const task = await prisma.task.findUnique({
+      where: { id: Number(id) }
+    })
+    if (!task) {
+      createError(400, 'Task not found !')
+    }
+    if (req.user.role === 'ADMIN') {
+      return next()
+    }
+    if (task.userId !== req.user.id) {
+      createError(403, 'This is not your task !!')
+    }
+    next()
+  } catch (error) {
+    next(error)
+  }
+}
+
+export const isUserOwner = async (req, res, next) => {
+  try {
+    const { id } = req.params
+    if (req.user.role === 'ADMIN') {
+      return next()
+    }
+    if (req.user.id !== id) {
+      createError(403, 'This is not your task !!')
+    }
+    next()
   } catch (error) {
     next(error)
   }

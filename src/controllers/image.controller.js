@@ -8,6 +8,7 @@ export const addImageTask = async (req, res, next) => {
   try {
     const { id } = req.params
     const file = req.file
+    // console.log(file)
     if (!file) {
       createError(400, 'No image uploaded.')
     }
