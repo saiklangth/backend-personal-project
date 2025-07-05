@@ -8,9 +8,15 @@ export const addImageTask = async (req, res, next) => {
   try {
     const { id } = req.params
     const file = req.file
-    // if (!file) {
-    //   createError(400, 'No image upload.')
-    // }
+    if (!file) {
+      createError(400, 'No image uploaded.')
+    }
+    const taskId = await prisma.task.findFirst({
+      where: { id: Number(id) }
+    })
+    if (!taskId) {
+      createError(400, 'Not Found Task Id !')
+    }
     const uploadPic = await cloudinary.uploader.upload(req.file.path, {
       overwrite: true,
       public_id: path.parse(req.file.path).name
