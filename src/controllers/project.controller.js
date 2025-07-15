@@ -12,9 +12,25 @@ export const createProject = async (req, res, next) => {
   }
 }
 
+// export const listProject = async (req, res, next) => {
+//   try {
+//     const project = await prisma.project.findMany()
+//     res.json({ project })
+//   } catch (error) {
+//     next(error)
+//   }
+// }
+
 export const listProject = async (req, res, next) => {
   try {
-    const project = await prisma.project.findMany()
+    const { name, status } = req.query
+    const project = await prisma.project.findMany({
+      where: {
+        ...(name && { name: { contains: name } }),
+        ...(status && { status }),
+      },
+      // orderBy: { createdAt: 'desc' }
+    })
     res.json({ project })
   } catch (error) {
     next(error)
@@ -53,7 +69,7 @@ export const removeProject = async (req, res, next) => {
     const project = await prisma.project.delete({
       where: { id: Number(id) }
     })
-    res.json({message: `Delete Project ${project.name} success`})
+    res.json({ message: `Delete Project ${project.name} success` })
   } catch (error) {
     next(error)
   }

@@ -128,7 +128,7 @@ export const getTaskFromUserId = async (req, res, next) => {
     const taskFromUser = await prisma.task.findMany({
       where: { userId: Number(id) }
     })
-    res.json({ taskFromUser })
+    res.json({ task: taskFromUser })
   } catch (error) {
     next(error)
   }

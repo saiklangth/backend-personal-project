@@ -66,7 +66,7 @@ export const isUserOwner = async (req, res, next) => {
     if (req.user.role === 'ADMIN') {
       return next()
     }
-    if (req.user.id !== id) {
+    if (req.user.id !== Number(id)) {
       createError(403, 'This is not your task !!')
     }
     next()
