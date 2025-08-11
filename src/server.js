@@ -8,13 +8,16 @@ import projectRouter from "./routes/project.route.js";
 import taskRouter from "./routes/task.route.js";
 import imageRouter from "./routes/image.route.js";
 import notFound from "./utils/not-found.js";
+import cookie from "cookie-parser";
 
 const app = express();
 const PORT = 5000
+app.use(cookie())
 app.use(express.json())
 app.use(morgan('dev'))
 app.use(cors({
-  origin : 'http://localhost:5173'
+  origin : 'http://localhost:5173',
+  credentials: true
 }))
 
 app.use('/auth', authRouter)

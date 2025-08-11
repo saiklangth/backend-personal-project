@@ -15,22 +15,23 @@ datasource db {
 }
 
 model User {
-  id           Int           @id @default(autoincrement())
+  id           Int            @id @default(autoincrement())
   firstName    String
   lastName     String
   userName     String
-  email        String        @unique
+  email        String         @unique
   password     String
   mobile       String
-  role         Role          @default(USER)
+  role         Role           @default(USER)
   profileImage String?
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt @db.Timestamp(0)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt @db.Timestamp(0)
   // projectId    Int?
   project      ProjectUser[]
   tasks        Task[]
   // projects     Project[]
   // projects     Project?      @relation(fields: [projectId], references: [id])
+  token        RefreshToken[]
 }
 
 enum Role {
@@ -93,4 +94,15 @@ model Image {
   path   String
   task   Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
   taskId Int
+}
+
+model RefreshToken {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+  userId    Int
+  createdAt DateTime @default(now())
+  expiredAt DateTime
+  ipAddress String?
+  userAgent String?
 }
